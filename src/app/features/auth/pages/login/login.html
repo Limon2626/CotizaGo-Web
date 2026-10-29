@@ -1,0 +1,43 @@
+
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-content>
+      <div class="logo">
+        <mat-icon>construction</mat-icon>
+        <h1>CotizaGo</h1>
+      </div>
+      <h2>Iniciar sesión</h2>
+      <br />
+      <p class="subtitle">
+        Bienvenido de nuevo. Ingresa tus credenciales.
+      </p>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Correo electrónico</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput type="email" formControlName="email" placeholder="correo@ejemplo.com" autocomplete="email"/>
+          @if (loginForm.controls.email.hasError('required')) {
+            <mat-error>El correo es obligatorio.</mat-error>
+          } @else if (loginForm.controls.email.hasError('email')) {
+            <mat-error>Introduce un correo válido.</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" autocomplete="current-password"/>
+          <button mat-icon-button matSuffix type="button" (click)="togglePassword()" [attr.aria-label]="hidePassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'">
+            <mat-icon>
+              {{ hidePassword() ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+          </button>
+          @if (loginForm.controls.password.hasError('required')) {
+            <mat-error>La contraseña es obligatoria.</mat-error>
+          }
+        </mat-form-field>
+        <button mat-flat-button type="submit" class="login-button">Iniciar sesión</button>
+      </form>
+      <div class="register">¿No tienes una cuenta?<a routerLink="/registro"> Regístrate</a></div>
+    </mat-card-content>
+  </mat-card>
+</div>
