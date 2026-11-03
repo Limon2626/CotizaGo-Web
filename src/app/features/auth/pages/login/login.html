@@ -1,4 +1,3 @@
-
 <div class="login-container">
   <mat-card class="login-card">
     <mat-card-content>
@@ -8,14 +7,18 @@
       </div>
       <h2>Iniciar sesión</h2>
       <br />
-      <p class="subtitle">
-        Bienvenido de nuevo. Ingresa tus credenciales.
-      </p>
+      <p class="subtitle">Bienvenido de nuevo. Ingresa tus credenciales.</p>
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
         <mat-form-field appearance="outline">
           <mat-label>Correo electrónico</mat-label>
           <mat-icon matPrefix>email</mat-icon>
-          <input matInput type="email" formControlName="email" placeholder="correo@ejemplo.com" autocomplete="email"/>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="correo@ejemplo.com"
+            autocomplete="email"
+          />
           @if (loginForm.controls.email.hasError('required')) {
             <mat-error>El correo es obligatorio.</mat-error>
           } @else if (loginForm.controls.email.hasError('email')) {
@@ -25,8 +28,19 @@
         <mat-form-field appearance="outline">
           <mat-label>Contraseña</mat-label>
           <mat-icon matPrefix>lock</mat-icon>
-          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" autocomplete="current-password"/>
-          <button mat-icon-button matSuffix type="button" (click)="togglePassword()" [attr.aria-label]="hidePassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'">
+          <input
+            matInput
+            [type]="hidePassword() ? 'password' : 'text'"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="togglePassword()"
+            [attr.aria-label]="hidePassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+          >
             <mat-icon>
               {{ hidePassword() ? 'visibility_off' : 'visibility' }}
             </mat-icon>
@@ -36,8 +50,13 @@
           }
         </mat-form-field>
         <button mat-flat-button type="submit" class="login-button">Iniciar sesión</button>
+        @if (errorMessage()) {
+          <p class="login-error" role="alert">
+            {{ errorMessage() }}
+          </p>
+        }
       </form>
-      <div class="register">¿No tienes una cuenta?<a routerLink="/registro"> Regístrate</a></div>
+      <div class="register">¿No tienes una cuenta?<a routerLink="/register"> Regístrate</a></div>
     </mat-card-content>
   </mat-card>
 </div>

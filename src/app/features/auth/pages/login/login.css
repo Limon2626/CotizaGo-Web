@@ -68,6 +68,15 @@ mat-form-field {
   border-radius: 8px;
 }
 
+.login-error {
+  color: #b3261e;
+  background: #fff1f0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
 .register {
   margin-top: 25px;
   text-align: center;

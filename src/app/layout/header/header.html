@@ -1,1 +1,31 @@
-<p>header works!</p>
+<header class="header">
+  <a routerLink="/" class="brand">
+    <mat-icon>construction</mat-icon>
+    <span>CotizaGo</span>
+  </a>
+
+  <nav aria-label="Navegación principal">
+    <a routerLink="/">Inicio</a>
+    <a routerLink="/productos">Productos</a>
+    <a routerLink="/ferreterias">Ferreterías</a>
+    <a routerLink="/comparacion">Comparar</a>
+  </nav>
+
+<div class="actions">
+  @if (isLoggedIn()) {
+    <button mat-button type="button" (click)="logout()">
+      Cerrar sesión
+    </button>
+  } @else {
+    <a mat-button routerLink="/login">
+      Iniciar sesión
+    </a>
+
+    <a mat-flat-button
+       routerLink="/registro"
+       class="register-btn">
+      Crear cuenta
+    </a>
+  }
+</div>
+</header>

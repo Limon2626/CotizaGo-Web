@@ -1,1 +1,104 @@
-<p>home works!</p>
+<section class="hero">
+  <div class="hero-content">
+
+    <span class="eyebrow">
+      TU ALIADO EN CADA PROYECTO
+    </span>
+
+    <h1>
+      Encuentra mejores precios
+      <span>para construir.</span>
+    </h1>
+
+    <p>
+      Busca materiales y herramientas, compara precios
+      entre ferreterías y encuentra la opción más
+      conveniente para ti.
+    </p>
+
+    <form class="search-box" (ngSubmit)="buscar()">
+      <mat-icon>search</mat-icon>
+
+      <input
+        type="search"
+        name="busqueda"
+        placeholder="Busca cemento, pintura, herramientas..."
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)"
+        aria-label="Buscar productos"
+      />
+
+      <button mat-flat-button type="submit">
+        Buscar
+      </button>
+    </form>
+
+    <div class="suggestions">
+      <span>Popular:</span>
+      <span>Cemento</span>
+      <span>Pintura</span>
+      <span>Varillas</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="categories section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow dark">EXPLORA</span>
+      <h2>Compra por categoría</h2>
+    </div>
+    <p>Encuentra lo que necesitas para tu proyecto.</p>
+  </div>
+
+  <div class="category-grid">
+    @for (categoria of categorias; track categoria.nombre) {
+      <button
+        type="button"
+        class="category-card"
+        (click)="buscarCategoria(categoria.nombre)"
+      >
+        <mat-icon>{{ categoria.icono }}</mat-icon>
+        <span>{{ categoria.nombre }}</span>
+        <mat-icon class="arrow">arrow_forward</mat-icon>
+      </button>
+    }
+  </div>
+</section>
+
+<section class="benefits section">
+  <div class="section-heading centered">
+    <span class="eyebrow dark">BENEFICIOS</span>
+    <h2>Todo lo que necesitas en un solo lugar</h2>
+  </div>
+
+  <div class="benefit-grid">
+    <article class="benefit-card">
+      <mat-icon>search</mat-icon>
+      <h3>Encuentra productos</h3>
+      <p>
+        Busca materiales, herramientas y artículos
+        de diferentes categorías.
+      </p>
+    </article>
+
+    <article class="benefit-card">
+      <mat-icon>compare_arrows</mat-icon>
+      <h3>Compara precios</h3>
+      <p>
+        Evalúa diferentes ferreterías según precio,
+        ubicación y tus preferencias.
+      </p>
+    </article>
+
+    <article class="benefit-card">
+      <mat-icon>location_on</mat-icon>
+      <h3>Ubica ferreterías</h3>
+      <p>
+        Encuentra establecimientos y consulta
+        las rutas disponibles.
+      </p>
+    </article>
+  </div>
+</section>
