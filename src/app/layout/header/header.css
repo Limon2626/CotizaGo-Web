@@ -1,4 +1,4 @@
-.header {
+/* .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -6,6 +6,39 @@
   padding: 18px 6%;
   background: #123c35;
   color: #fff;
+} */
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 6%;
+  background: #123c35;
+  color: #ffffff;
+}
+
+/* Logo a la izquierda */
+.brand {
+  justify-self: start;
+}
+
+/* Menú exactamente centrado */
+.header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  justify-self: center;
+}
+
+/* Botones a la derecha */
+.header .actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  justify-self: end;
 }
 
 .brand {
@@ -61,18 +94,54 @@ nav a {
   }
 }
 
-@media (max-width: 520px) {
+.profile-button {
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.profile-button mat-icon {
+  color: #c7efb2;
+}
+
+.profile-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 950px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+  }
+
+  .header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .header .actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 550px) {
   .header {
     padding: 16px;
     gap: 14px;
   }
 
-  nav {
+  .header nav {
     gap: 12px;
     font-size: 13px;
   }
 
-  .actions {
+  .header .actions {
     gap: 8px;
   }
 }

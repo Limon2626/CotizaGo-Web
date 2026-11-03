@@ -3,7 +3,6 @@
     <mat-icon>construction</mat-icon>
     <span>CotizaGo</span>
   </a>
-
   <nav aria-label="Navegación principal">
     <a routerLink="/">Inicio</a>
     <a routerLink="/productos">Productos</a>
@@ -11,21 +10,39 @@
     <a routerLink="/comparacion">Comparar</a>
   </nav>
 
-<div class="actions">
-  @if (isLoggedIn()) {
-    <button mat-button type="button" (click)="logout()">
-      Cerrar sesión
-    </button>
-  } @else {
-    <a mat-button routerLink="/login">
-      Iniciar sesión
-    </a>
+  <div class="actions">
 
-    <a mat-flat-button
-       routerLink="/registro"
-       class="register-btn">
-      Crear cuenta
-    </a>
-  }
-</div>
+    @if (isLoggedIn()) {
+
+      <button
+        mat-button
+        [matMenuTriggerFor]="userMenu"
+        class="profile-button"
+      >
+        <mat-icon>account_circle</mat-icon>
+        {{ userName() }}
+        <mat-icon>expand_more</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Cerrar sesión
+        </button>
+      </mat-menu>
+
+    } @else {
+
+      <a mat-button routerLink="/login">
+        Iniciar sesión
+      </a>
+      <a
+        mat-flat-button
+        routerLink="/registro"
+        class="register-btn"
+      >
+        Crear cuenta
+      </a>
+    }
+  </div>
 </header>
