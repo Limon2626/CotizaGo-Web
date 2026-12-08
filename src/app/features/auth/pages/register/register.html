@@ -11,6 +11,8 @@
         Regístrate y comienza a comparar
         productos de ferretería.
       </p>
+      <p class="subtitle">Registro de demostración: no crea una cuenta permanente. No uses una contraseña real.</p>
+      @if (errorMessage()) { <p class="validation-error" role="alert">{{ errorMessage() }}</p> }
       <form
         [formGroup]="registerForm"
         (ngSubmit)="onSubmit()"
