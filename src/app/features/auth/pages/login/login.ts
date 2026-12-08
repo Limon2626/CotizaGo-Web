@@ -42,7 +42,7 @@ export class Login {
     this.hidePassword.update((value) => !value);
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     this.errorMessage.set('');
 
     if (this.loginForm.invalid) {
@@ -52,7 +52,7 @@ export class Login {
 
     const { email, password } = this.loginForm.getRawValue();
 
-    if (this.auth.login(email, password)) {
+    if (await this.auth.login(email, password)) {
       this.router.navigateByUrl('/');
     } else {
       this.errorMessage.set('Correo o contraseña incorrectos.');
