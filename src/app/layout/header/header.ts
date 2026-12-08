@@ -1,8 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
+
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -11,22 +13,9 @@ import { MatMenuModule } from '@angular/material/menu';
   styleUrl: './header.css',
 })
 export class Header {
-  readonly isLoggedIn = signal(sessionStorage.getItem('cotizago_demo_login') === 'true');
-
-  readonly userName = signal(sessionStorage.getItem('cotizago_demo_user') || 'Usuario');
-
+  readonly auth = inject(AuthService);
+  readonly isLoggedIn = this.auth.autenticado;
+  readonly userName = computed(() => this.auth.usuario()?.nombre ?? 'Usuario');
   constructor(private router: Router) {}
-
-  logout(): void {
-    // Eliminar los datos de la sesión simulada
-    sessionStorage.removeItem('cotizago_demo_login');
-    sessionStorage.removeItem('cotizago_demo_user');
-
-    // Actualizar el estado del Header
-    this.isLoggedIn.set(false);
-    this.userName.set('Usuario');
-
-    // Redirigir a la página principal
-    this.router.navigateByUrl('/');
-  }
+  logout(): void { this.auth.logout(); this.router.navigateByUrl('/'); }
 }
