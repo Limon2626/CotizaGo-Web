@@ -28,10 +28,8 @@ export class Dashboard {
   }
   readonly catalogo = inject(CatalogoService);
   readonly servicio = inject(CotizacionService);
-  readonly ferreterias = new Set(this.catalogo.productos.flatMap(p => p.ofertas.map(o => o.ferreteria))).size;
+  get ferreterias(){return this.catalogo.tiendas().length;}
   readonly totalCotizado = computed(() => this.servicio.cotizaciones().reduce((s,c) => s+c.total,0));
   readonly recientes = computed(() => this.servicio.cotizaciones().slice(0,5));
-  readonly categorias = this.catalogo.categorias.map(nombre => ({
-    nombre, cantidad: this.catalogo.productos.filter(p => p.categoria === nombre).length
-  }));
+  get categorias(){return this.catalogo.categorias.map(nombre=>({nombre,cantidad:this.catalogo.productos.filter(p=>p.categoria===nombre).length}));}
 }
