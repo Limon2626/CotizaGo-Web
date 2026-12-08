@@ -3,7 +3,6 @@ import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
-
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
@@ -17,5 +16,8 @@ export class Header {
   readonly isLoggedIn = this.auth.autenticado;
   readonly userName = computed(() => this.auth.usuario()?.nombre ?? 'Usuario');
   constructor(private router: Router) {}
-  logout(): void { this.auth.logout(); this.router.navigateByUrl('/'); }
+  logout(): void {
+    this.auth.logout();
+    void this.router.navigateByUrl('/login', { replaceUrl: true });
+  }
 }
