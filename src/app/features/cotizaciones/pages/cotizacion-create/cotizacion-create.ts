@@ -11,7 +11,8 @@ export class CotizacionCreate {
   private readonly servicio = inject(CotizacionService);
   private readonly router = inject(Router);
   readonly productoId = signal(0);
-  readonly ferreteria = signal('');
+  readonly ferreteria = signal(0);
+  readonly guardando=signal(false);
   readonly cantidad = signal<number | null>(1);
   readonly lineas = signal<LineaCotizacion[]>([]);
   readonly error = signal('');
@@ -19,18 +20,20 @@ export class CotizacionCreate {
   readonly ofertas = computed(() => [...(this.producto()?.ofertas ?? [])].sort((a,b)=>a.precio-b.precio));
   readonly total = computed(() => this.lineas().reduce((s,l)=>s+l.precio*l.cantidad,0));
   constructor(){this.seleccionar(Number(inject(ActivatedRoute).snapshot.queryParamMap.get('producto')) || 0);}
-  seleccionar(id:number):void {this.productoId.set(id);this.ferreteria.set(this.ofertas()[0]?.ferreteria ?? '');}
+  seleccionar(id:number):void {this.productoId.set(id);this.ferreteria.set(this.ofertas()[0]?.idSucursal ?? 0);}
   agregar():void {
     this.error.set('');
-    const p=this.producto(), o=this.ofertas().find(x=>x.ferreteria===this.ferreteria()), c=this.cantidad();
+    const p=this.producto(), o=this.ofertas().find(x=>x.idSucursal===this.ferreteria()), c=this.cantidad();
     if(!p || !o || c===null || !Number.isSafeInteger(c) || c<1 || c>100000){this.error.set('Selecciona un producto, una oferta y una cantidad entera entre 1 y 100000.');return;}
-    this.lineas.update(ls=>[...ls,{productoId:p.id,nombre:p.nombre,ferreteria:o.ferreteria,precio:o.precio,cantidad:c}]);
+    if(this.lineas().length>=100){this.error.set('Máximo 100 partidas.');return;}
+    this.lineas.update(ls=>[...ls,{productoId:p.id,idSucursal:o.idSucursal,nombre:p.nombre,ferreteria:o.ferreteria,precio:o.precio,cantidad:c}]);
     this.cantidad.set(1);
   }
   quitar(i:number):void {this.lineas.update(ls=>ls.filter((_,j)=>i!==j));}
-  guardar():void {
-    if(!this.lineas().length)return;
-    try {this.servicio.guardar(this.lineas());this.router.navigateByUrl('/cotizaciones');}
-    catch {this.error.set('No se pudo guardar la cotización en este navegador.');}
+  async guardar():Promise<void> {
+    if(!this.lineas().length||this.guardando())return;
+    this.guardando.set(true);this.error.set('');
+    try {await this.servicio.guardar(this.lineas());this.router.navigateByUrl('/cotizaciones');}
+    catch {this.error.set('No se pudo guardar la cotización en la API.');}finally{this.guardando.set(false);}
   }
 }
