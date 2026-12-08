@@ -2,6 +2,7 @@
   <h1>Panel administrativo</h1>
   <p>Resumen de actividad de CotizaGo</p>
   <p class="demo">Demostración: catálogo ficticio y cotizaciones de este navegador.</p>
+  <div class="panel"><h2>Conexión con backend</h2><p role="status">{{estadoApi()}}</p><button class="api-button" [disabled]="cargandoApi()" (click)="comprobarApi()">Comprobar conexión</button></div>
   <nav class="nav" aria-label="Accesos administrativos">
     <a routerLink="/productos"><mat-icon>inventory_2</mat-icon>Productos</a>
     <a routerLink="/ferreterias"><mat-icon>store</mat-icon>Ferreterías</a>
