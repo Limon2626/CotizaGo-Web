@@ -1,0 +1,22 @@
+:host {display:block;background:#f4f8f6;color:#173b33}
+.page {max-width:1100px;margin:auto;padding:40px 7% 70px}
+a {color:#168063;text-decoration:none}
+h1 {font-size:clamp(28px,4vw,42px);font-weight:700;margin:16px 0}
+p {color:#64748b;margin:10px 0}
+.panel {background:white;border:1px solid #e2e8e5;border-radius:14px;padding:24px;margin:20px 0}
+.hero {display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.imagen {display:grid;place-items:center;background:#eaf4ed;color:#168063;width:130px;height:130px;border-radius:12px}
+.imagen mat-icon {font-size:64px;width:64px;height:64px}
+.stats {display:flex;gap:20px;flex-wrap:wrap;margin:20px 0}
+.stat {flex:1 1 180px;background:#eaf4ed;padding:18px;border-radius:10px}
+.stat strong {display:block;font-size:26px;color:#168063}
+table {width:100%;border-collapse:collapse;text-align:left}
+th,td {padding:14px 8px;border-bottom:1px solid #e2e8e5}
+.mejor {color:#168063;font-weight:700}
+.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.primario,.secundario {padding:12px 18px;border-radius:8px;font-weight:600;display:inline-block}
+.primario {background:#123c35;color:white}
+.secundario {border:1px solid #168063;color:#123c35}
+select {display:block;width:100%;padding:12px;border:1px solid #cbd5d1;border-radius:8px;background:white;margin-top:8px}
+.demo {font-size:13px}
+@media(max-width:550px){.page{padding:24px 16px}.panel{padding:14px}th,td{padding:10px 4px}}
