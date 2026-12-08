@@ -3,6 +3,14 @@
   <p>Resumen de actividad de CotizaGo</p>
   <p class="demo">Catálogo de demostración y cotizaciones de la cuenta actual.</p>
   <div class="panel"><h2>Conexión con backend</h2><p role="status">{{estadoApi()}}</p><button class="api-button" [disabled]="cargandoApi()" (click)="comprobarApi()">Comprobar conexión</button></div>
+  <div class="panel"><h2>Gestión del catálogo</h2><p>Usa un ID existente para actualizar o uno nuevo para crear. No reutilices IDs accidentalmente.</p>
+<form (ngSubmit)="guardar()" style="display:grid;gap:12px;max-width:520px">
+<label>Tipo <select name="tipo" [(ngModel)]="tipo"><option value="categorias">Categorías</option><option value="productos">Productos</option><option value="ferreterias">Ferreterías</option><option value="sucursales">Sucursales</option><option value="precios">Precios</option></select></label>
+@if(tipo!=='precios'){<label>ID <input type="number" min="1" required name="id" [(ngModel)]="id"></label><label>Nombre <input required name="nombre" [(ngModel)]="nombre"></label>}
+@if(tipo==='productos'||tipo==='sucursales'||tipo==='precios'){<label>{{tipo==='productos'?'ID categoría':tipo==='sucursales'?'ID ferretería':'ID producto'}} <input type="number" min="1" required name="relacion" [(ngModel)]="relacion"></label>}
+@if(tipo==='precios'){<label>ID sucursal <input type="number" min="1" required name="sucursal" [(ngModel)]="sucursal"></label><label>Precio RD$ <input type="number" min="0.01" step="0.01" required name="monto" [(ngModel)]="monto"></label>}
+@if(tipo==='sucursales'){<label>Dirección <input name="direccion" [(ngModel)]="direccion"></label><label>Latitud <input type="number" step="any" name="latitud" [(ngModel)]="latitud"></label><label>Longitud <input type="number" step="any" name="longitud" [(ngModel)]="longitud"></label>}
+<button class="api-button" [disabled]="guardando()" type="submit">Guardar registro</button><p role="status">{{mensaje()}}</p></form></div>
   <nav class="nav" aria-label="Accesos administrativos">
     <a routerLink="/productos"><mat-icon>inventory_2</mat-icon>Productos</a>
     <a routerLink="/ferreterias"><mat-icon>store</mat-icon>Ferreterías</a>
