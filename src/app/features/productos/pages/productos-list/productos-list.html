@@ -1,1 +1,43 @@
-<p>productos-list works!</p>
+<section class="catalogo">
+  <a routerLink="/" class="volver">Inicio / Productos</a>
+  <h1>Catálogo de productos</h1>
+  <p>Encuentra materiales y herramientas al mejor precio.</p>
+  <p class="demo">Catálogo de demostración · Precios ficticios en RD$</p>
+  <div class="filtros">
+    <label>Buscar producto
+      <input type="search" placeholder="Cemento, taladro..." [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)">
+    </label>
+    <label>Categoría
+      <select [ngModel]="categoria()" (ngModelChange)="categoria.set($event)">
+        <option value="">Todas las categorías</option>
+        @for (c of catalogo.categorias; track c) { <option [value]="c">{{ c }}</option> }
+      </select>
+    </label>
+    <label>Ordenar por
+      <select [ngModel]="orden()" (ngModelChange)="orden.set($event)">
+        <option value="nombre">Nombre</option>
+        <option value="precio">Menor precio</option>
+        <option value="precio-desc">Mayor precio</option>
+      </select>
+    </label>
+    <button type="button" class="secundario" (click)="limpiar()">Limpiar filtros</button>
+  </div>
+  <p>{{ resultados().length }} productos encontrados</p>
+  <div class="productos">
+    @for (p of resultados(); track p.id) {
+      <article class="producto">
+        <div class="imagen"><mat-icon>{{ p.icono }}</mat-icon></div>
+        <small>{{ p.categoria }}</small>
+        <h2>{{ p.nombre }}</h2>
+        <p>{{ p.descripcion }}</p>
+        <small>Desde</small>
+        <strong>RD$ {{ catalogo.mejorPrecio(p) | number:'1.2-2' }}</strong>
+        <p>{{ p.ofertas.length }} ferreterías</p>
+        <a class="primario" [routerLink]="['/productos', p.id]">Ver producto</a>
+        <a class="secundario" routerLink="/comparacion" [queryParams]="{ producto: p.id }">Comparar precios</a>
+      </article>
+    } @empty {
+      <p class="vacio">No encontramos productos. Prueba otra búsqueda o limpia los filtros.</p>
+    }
+  </div>
+</section>
