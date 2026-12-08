@@ -1,21 +1,37 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { Producto } from '../models/catalogo.model';
-
-@Injectable({ providedIn: 'root' })
+export interface Ferreteria {id:number;nombre:string;telefono:string|null;sitioWeb:string|null;}
+export interface Sucursal {id:number;idFerreteria:number;nombre:string;direccion:string|null;latitud:number|null;longitud:number|null;}
+export const iconos:Record<string,string>={'Construcción':'foundation','Herramientas':'handyman','Pinturas':'format_paint','Electricidad':'lightbulb','Plomería':'plumbing','Jardinería':'yard'};
+@Injectable({providedIn:'root'})
 export class CatalogoService {
-  readonly categorias = ['Construcción', 'Herramientas', 'Pinturas', 'Electricidad', 'Plomería', 'Jardinería'];
-  readonly productos: readonly Producto[] = [
-    { id: 1, nombre: 'Cemento gris 42.5 kg', categoria: 'Construcción', descripcion: 'Saco de cemento de uso general', icono: 'foundation', ofertas: [{ ferreteria: 'Demo Norte', precio: 520 }, { ferreteria: 'Demo Central', precio: 495 }] },
-    { id: 2, nombre: 'Taladro inalámbrico 20 V', categoria: 'Herramientas', descripcion: 'Taladro con batería recargable', icono: 'handyman', ofertas: [{ ferreteria: 'Demo Norte', precio: 4250 }, { ferreteria: 'Demo Central', precio: 4590 }] },
-    { id: 3, nombre: 'Pintura blanca 1 galón', categoria: 'Pinturas', descripcion: 'Pintura para interiores', icono: 'format_paint', ofertas: [{ ferreteria: 'Demo Norte', precio: 1250 }, { ferreteria: 'Demo Central', precio: 1190 }] },
-    { id: 4, nombre: 'Bombillo LED 12 W', categoria: 'Electricidad', descripcion: 'Bombillo de bajo consumo', icono: 'lightbulb', ofertas: [{ ferreteria: 'Demo Norte', precio: 180 }, { ferreteria: 'Demo Central', precio: 165 }] },
-    { id: 5, nombre: 'Tubo PVC 1/2 pulgada', categoria: 'Plomería', descripcion: 'Tubo para instalaciones de agua', icono: 'plumbing', ofertas: [{ ferreteria: 'Demo Norte', precio: 210 }, { ferreteria: 'Demo Central', precio: 195 }] },
-    { id: 6, nombre: 'Manguera de jardín 15 m', categoria: 'Jardinería', descripcion: 'Manguera flexible para riego', icono: 'yard', ofertas: [{ ferreteria: 'Demo Norte', precio: 890 }, { ferreteria: 'Demo Central', precio: 950 }] },
-  ];
-  obtener(id: number): Producto | undefined {
-    return this.productos.find(p => p.id === id);
+  private http=inject(HttpClient);
+  private datos=signal<Producto[]>([]);
+  private cats=signal<string[]>([]);
+  readonly tiendas=signal<Ferreteria[]>([]);
+  readonly sucursales=signal<Sucursal[]>([]);
+  readonly error=signal('');
+  readonly cargando=signal(true);
+  get productos():readonly Producto[]{return this.datos();}
+  get categorias():readonly string[]{return this.cats();}
+  constructor(){void this.cargar();}
+  async cargar():Promise<void>{
+    this.cargando.set(true);this.error.set('');
+    try{
+      const [productos,categorias,tiendas,sucursales]=await Promise.all([
+        firstValueFrom(this.http.get<Producto[]>(environment.apiUrl+'/productos')),
+        firstValueFrom(this.http.get<{nombre:string}[]>(environment.apiUrl+'/categorias')),
+        firstValueFrom(this.http.get<Ferreteria[]>(environment.apiUrl+'/ferreterias')),
+        firstValueFrom(this.http.get<Sucursal[]>(environment.apiUrl+'/sucursales'))
+      ]);
+      this.datos.set(productos.map(p=>({...p,descripcion:p.descripcion??'',icono:iconos[p.categoria]??'construction'})));
+      this.cats.set(categorias.map(c=>c.nombre));this.tiendas.set(tiendas);this.sucursales.set(sucursales);
+    }catch{this.error.set('No se pudo cargar el catálogo. Verifica la conexión con la API.');}
+    finally{this.cargando.set(false);}
   }
-  mejorPrecio(p: Producto): number {
-    return Math.min(...p.ofertas.map(o => o.precio));
-  }
+  obtener(id:number):Producto|undefined{return this.productos.find(p=>p.id===id);}
+  mejorPrecio(p:Producto):number{return p.ofertas.length?Math.min(...p.ofertas.map(o=>o.precio)):0;}
 }
