@@ -1,1 +1,3 @@
-<p>ferreterias-list works!</p>
+<section class="page"><h1>Ferreterías</h1><p>Consulta los productos disponibles por establecimiento.</p><p class="demo">Establecimientos y precios ficticios de demostración.</p><div class="grid">
+@for(f of ferreterias; track f.nombre){<article class="panel"><h2>{{f.nombre}}</h2><p>{{f.productos.length}} productos</p><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Precio</th></tr></thead><tbody>@for(p of f.productos;track p.id){<tr><td><a class="link" [routerLink]="['/productos',p.id]">{{p.nombre}}</a></td><td>RD$ {{p.precio | number:'1.2-2'}}</td></tr>}</tbody></table></div><p><a class="btn" routerLink="/comparacion">Comparar precios</a></p></article>}
+</div></section>
