@@ -6,8 +6,8 @@ import { CotizacionService } from '../../../../core/services/cotizacion.service'
 export class CotizacionesList {
   readonly servicio=inject(CotizacionService);
   readonly error=signal('');
-  eliminar(id:string):void {
+  async eliminar(id:string):Promise<void> {
     if(!window.confirm('¿Eliminar esta cotización?'))return;
-    try {this.servicio.eliminar(id);this.error.set('');}catch{this.error.set('No se pudo eliminar la cotización.');}
+    try {await this.servicio.eliminar(id);this.error.set('');}catch{this.error.set('No se pudo eliminar la cotización.');}
   }
 }
