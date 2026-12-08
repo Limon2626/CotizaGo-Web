@@ -1,4 +1,6 @@
 export interface Oferta {
+  idSucursal: number;
+  sucursal: string;
   ferreteria: string;
   precio: number;
 }
