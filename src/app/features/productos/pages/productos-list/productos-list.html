@@ -3,6 +3,7 @@
   <h1>Catálogo de productos</h1>
   <p>Encuentra materiales y herramientas al mejor precio.</p>
   <p class="demo">Catálogo de demostración · Precios ficticios en RD$</p>
+  @if(catalogo.cargando()){<p>Cargando catálogo...</p>} @if(catalogo.error()){<p role="alert">{{catalogo.error()}}</p><button (click)="catalogo.cargar()">Reintentar</button>}
   <div class="filtros">
     <label>Buscar producto
       <input type="search" placeholder="Cemento, taladro..." [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)">
