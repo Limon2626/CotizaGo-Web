@@ -57,14 +57,14 @@ export class Register {
     { validators: passwordsMatch },
   );
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;
     }
-    const { nombre, apellido, email } = this.registerForm.getRawValue();
-    if (this.auth.registrarDemo(nombre + ' ' + apellido, email)) {
+    const { nombre, apellido, email, password, telefono } = this.registerForm.getRawValue();
+    if (await this.auth.registrar(nombre, apellido, email, password, telefono)) {
       this.router.navigateByUrl('/');
-    } else { this.errorMessage.set('No se pudo iniciar la sesión de demostración.'); }
+    } else { this.errorMessage.set('No se pudo registrar el usuario. Verifica los datos o si el correo ya existe.'); }
   }
 }
