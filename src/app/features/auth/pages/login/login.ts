@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -7,6 +7,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
+
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -24,6 +26,7 @@ import { Router } from '@angular/router';
   styleUrl: './login.css',
 })
 export class Login {
+  private readonly auth = inject(AuthService);
   constructor(private router: Router) {}
 
   readonly hidePassword = signal(true);
@@ -49,14 +52,7 @@ export class Login {
 
     const { email, password } = this.loginForm.getRawValue();
 
-    // Credenciales simuladas: solo para desarrollo.
-    const demoEmail = 'admin@cotizago.com';
-    const demoPassword = '123';
-
-    if (email.trim().toLowerCase() === demoEmail && password === demoPassword) {
-      sessionStorage.setItem('cotizago_demo_login', 'true');
-      sessionStorage.setItem('cotizago_demo_user', 'Administrador');
-
+    if (this.auth.login(email, password)) {
       this.router.navigateByUrl('/');
     } else {
       this.errorMessage.set('Correo o contraseña incorrectos.');
