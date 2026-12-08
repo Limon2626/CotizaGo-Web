@@ -1,1 +1,29 @@
-<p>comparacion works!</p>
+<section class="page">
+  <a routerLink="/productos">← Volver al catálogo</a>
+  <h1>Comparador de precios</h1>
+  <p>Encuentra la oferta más económica para tu proyecto.</p>
+  <p class="demo">Datos de demostración · Precios ficticios en RD$</p>
+  <div class="panel">
+    <label>Seleccionar producto
+      <select [ngModel]="seleccionado()" (ngModelChange)="seleccionado.set($event)">
+        <option [ngValue]="0">Selecciona un producto</option>
+        @for (p of catalogo.productos; track p.id) { <option [ngValue]="p.id">{{ p.nombre }}</option> }
+      </select>
+    </label>
+  </div>
+  @if (producto(); as p) {
+    <div class="panel hero"><div class="imagen"><mat-icon>{{ p.icono }}</mat-icon></div><div><h2>{{ p.nombre }}</h2><p>{{ p.descripcion }}</p></div></div>
+    <div class="stats">
+      <div class="stat">Mejor precio<strong>RD$ {{ mejor() | number:'1.2-2' }}</strong></div>
+      <div class="stat">Ahorro frente al precio mayor<strong>RD$ {{ ahorro() | number:'1.2-2' }}</strong></div>
+    </div>
+    <div class="panel">
+      <table><thead><tr><th>Ferretería</th><th>Precio</th><th>Diferencia</th></tr></thead><tbody>
+        @for (o of ofertas(); track o.ferreteria) {
+          <tr><td>{{ o.ferreteria }} @if(o.precio === mejor()){<span class="mejor"> · Mejor precio</span>}</td><td>RD$ {{ o.precio | number:'1.2-2' }}</td><td>RD$ {{ o.precio-mejor() | number:'1.2-2' }}</td></tr>
+        }
+      </tbody></table>
+      <div class="actions"><a class="primario" routerLink="/cotizaciones/nueva" [queryParams]="{producto:p.id}">Agregar a cotización</a><a class="secundario" [routerLink]="['/productos',p.id]">Ver detalle</a></div>
+    </div>
+  } @else { <div class="panel"><p>Selecciona un producto para comparar sus ofertas.</p></div> }
+</section>
