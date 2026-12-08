@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -6,12 +6,14 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+
+import { AuthService } from '../../../../core/services/auth.service';
 
 function passwordsMatch(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
@@ -35,6 +37,9 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
   styleUrl: './register.css',
 })
 export class Register {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  readonly errorMessage = signal('');
   readonly hidePassword = signal(true);
   readonly hideConfirmPassword = signal(true);
 
@@ -57,7 +62,9 @@ export class Register {
       this.registerForm.markAllAsTouched();
       return;
     }
-    const { confirmPassword, ...datos } = this.registerForm.getRawValue();
-    console.log('Formulario de registro válido');
+    const { nombre, apellido, email } = this.registerForm.getRawValue();
+    if (this.auth.registrarDemo(nombre + ' ' + apellido, email)) {
+      this.router.navigateByUrl('/');
+    } else { this.errorMessage.set('No se pudo iniciar la sesión de demostración.'); }
   }
 }
