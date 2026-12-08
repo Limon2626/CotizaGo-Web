@@ -1,1 +1,26 @@
-<p>producto-detail works!</p>
+<section class="page">
+  <a routerLink="/productos">← Volver al catálogo</a>
+  @if (producto(); as p) {
+    <div class="panel hero">
+      <div class="imagen"><mat-icon>{{ p.icono }}</mat-icon></div>
+      <div><small>{{ p.categoria }}</small><h1>{{ p.nombre }}</h1><p>{{ p.descripcion }}</p></div>
+    </div>
+    <p class="demo">Datos de demostración · Precios ficticios en RD$</p>
+    <div class="stats">
+      <div class="stat">Desde<strong>RD$ {{ catalogo.mejorPrecio(p) | number:'1.2-2' }}</strong></div>
+      <div class="stat">Ferreterías<strong>{{ p.ofertas.length }}</strong></div>
+    </div>
+    <div class="panel">
+      <h2>Ofertas disponibles</h2>
+      <table><thead><tr><th>Ferretería</th><th>Precio</th></tr></thead><tbody>
+      @for (o of ofertas(); track o.ferreteria) {
+        <tr><td>{{ o.ferreteria }}</td><td>RD$ {{ o.precio | number:'1.2-2' }}</td></tr>
+      }
+      </tbody></table>
+      <div class="actions">
+        <a class="primario" routerLink="/comparacion" [queryParams]="{producto:p.id}">Comparar precios</a>
+        <a class="secundario" routerLink="/cotizaciones/nueva" [queryParams]="{producto:p.id}">Agregar a cotización</a>
+      </div>
+    </div>
+  } @else { <h1>Producto no encontrado</h1><p>Selecciona otro producto del catálogo.</p> }
+</section>
