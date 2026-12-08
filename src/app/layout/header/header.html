@@ -25,6 +25,8 @@
       </button>
 
       <mat-menu #userMenu="matMenu">
+        <a mat-menu-item routerLink="/cotizaciones"><mat-icon>receipt_long</mat-icon>Mis cotizaciones</a>
+        @if (auth.administrador()) { <a mat-menu-item routerLink="/admin"><mat-icon>dashboard</mat-icon>Administración</a> }
         <button mat-menu-item (click)="logout()">
           <mat-icon>logout</mat-icon>
           Cerrar sesión
@@ -38,7 +40,7 @@
       </a>
       <a
         mat-flat-button
-        routerLink="/registro"
+        routerLink="/register"
         class="register-btn"
       >
         Crear cuenta
