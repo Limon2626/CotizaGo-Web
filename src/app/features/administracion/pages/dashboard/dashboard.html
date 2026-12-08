@@ -1,1 +1,26 @@
-<p>dashboard works!</p>
+<section class="page">
+  <h1>Panel administrativo</h1>
+  <p>Resumen de actividad de CotizaGo</p>
+  <p class="demo">Demostración: catálogo ficticio y cotizaciones de este navegador.</p>
+  <nav class="nav" aria-label="Accesos administrativos">
+    <a routerLink="/productos"><mat-icon>inventory_2</mat-icon>Productos</a>
+    <a routerLink="/ferreterias"><mat-icon>store</mat-icon>Ferreterías</a>
+    <a routerLink="/cotizaciones"><mat-icon>receipt_long</mat-icon>Cotizaciones</a>
+  </nav>
+  <div class="stats">
+    <article><mat-icon>inventory_2</mat-icon><span>Productos</span><strong>{{catalogo.productos.length}}</strong></article>
+    <article><mat-icon>store</mat-icon><span>Ferreterías</span><strong>{{ferreterias}}</strong></article>
+    <article><mat-icon>category</mat-icon><span>Categorías</span><strong>{{categorias.length}}</strong></article>
+    <article><mat-icon>receipt_long</mat-icon><span>Cotizaciones</span><strong>{{servicio.cotizaciones().length}}</strong></article>
+    <article><mat-icon>payments</mat-icon><span>Monto cotizado (no ventas)</span><strong>RD$ {{totalCotizado() | number:'1.2-2'}}</strong></article>
+  </div>
+  <div class="panel"><h2>Productos por categoría</h2>
+    @for(c of categorias;track c.nombre){<div class="bar-row"><span>{{c.nombre}}</span><div class="track"><div class="bar" [style.width.%]="100*c.cantidad/(catalogo.productos.length || 1)"></div></div><strong>{{c.cantidad}}</strong></div>}
+  </div>
+  <div class="panel"><h2>Catálogo de productos</h2><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Ofertas</th><th>Mejor precio</th></tr></thead><tbody>
+    @for(p of catalogo.productos;track p.id){<tr><td><a [routerLink]="['/productos',p.id]">{{p.nombre}}</a></td><td>{{p.categoria}}</td><td>{{p.ofertas.length}}</td><td>RD$ {{catalogo.mejorPrecio(p) | number:'1.2-2'}}</td></tr>}
+  </tbody></table></div></div>
+  <div class="panel"><h2>Cotizaciones recientes</h2><div class="table-wrap"><table><thead><tr><th>Referencia</th><th>Fecha</th><th>Partidas</th><th>Total</th></tr></thead><tbody>
+    @for(c of recientes();track c.id){<tr><td>{{c.id.slice(0,8)}}</td><td>{{c.fecha | date:'dd/MM/yyyy HH:mm'}}</td><td>{{c.lineas.length}}</td><td>RD$ {{c.total | number:'1.2-2'}}</td></tr>}@empty{<tr><td colspan="4">No hay cotizaciones guardadas.</td></tr>}
+  </tbody></table></div><a routerLink="/cotizaciones">Ver todas las cotizaciones</a></div>
+</section>
