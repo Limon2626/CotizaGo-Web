@@ -17,6 +17,8 @@ export const routes: Routes = [
   { path: 'registro', redirectTo: 'register', pathMatch: 'full' },
   {
     path: '',
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     loadComponent: () => import('./layout/main-layout/main-layout').then((m) => m.MainLayout),
     children: [
       {
