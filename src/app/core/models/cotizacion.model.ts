@@ -1,5 +1,6 @@
 export interface LineaCotizacion {
   productoId: number;
+  idSucursal: number;
   nombre: string;
   ferreteria: string;
   precio: number;
